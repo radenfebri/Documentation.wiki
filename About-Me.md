@@ -1,11 +1,3 @@
-## Footer
+## Suka Bidang IT
 
-Copyright © 2023 [Raden Febri or Documentation]
-
-All rights reserved.
-
-[Privacy Policy](https://www.radenfebri.my.id/) | [Terms of Use](https://www.radenfebri.my.id/)
-
-Follow us on [Twitter](https://www.radenfebri.my.id/) and [Facebook](https://www.radenfebri.my.id/)
-
-This Wiki is powered by GitHub.
+Saya sejak SMP sudah mulai tertarik di bidang IT, lantas saya berfikir untuk melanjutkan hal kesukaan saya ini dengan cara belajar lebih lanjut di bangku SMK dan ambil jurusan TKJ. Sejak SMK saya bisa belajar lebih dalam lagi mengenai IT dan sampai saat ini pun masih sama. Berawal suka dari sisi IT Jaringan Server dan sampai juga membikin sebuah Website. Beberapa Sertifikasi atau Kompetensi yang pernah saya ikuti sebagai berikut: Network Administrator, Dasar-dasar DevOps, Container Kubernetes Openshift, & Mobile Computing
