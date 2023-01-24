@@ -1,3 +1,5 @@
 ## Suka Bidang IT
-
 Saya sejak SMP sudah mulai tertarik di bidang IT, lantas saya berfikir untuk melanjutkan hal kesukaan saya ini dengan cara belajar lebih lanjut di bangku SMK dan ambil jurusan TKJ. Sejak SMK saya bisa belajar lebih dalam lagi mengenai IT dan sampai saat ini pun masih sama. Berawal suka dari sisi IT Jaringan Server dan sampai juga membikin sebuah Website. Beberapa Sertifikasi atau Kompetensi yang pernah saya ikuti sebagai berikut: Network Administrator, Dasar-dasar DevOps, Container Kubernetes Openshift, & Mobile Computing
+
+## Jenjang Masa Belajar
+Lulusan D3 Teknik Komputer Politeknik Neger Jember. Memiliki pengalaman magang di UPT-TIK Universitas Jember & ISP PT.GMDP (Global Media Data Prima) selama 4 Bulan. Saya adalah orang yang bertanggung jawab dan dapat diandalkan. Mencari kerja untuk semakin berkembang dan bertumbuh bersama perusahaan yang saya ikuti.
