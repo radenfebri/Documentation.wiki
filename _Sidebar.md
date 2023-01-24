@@ -1,6 +1,6 @@
 # Menu
 * [Home][home]
-* [About me][aboutme]
+* [About Me][aboutme]
 * [Contact][contact]
 
 [home]: https://github.com/radenfebri/Documentation/wiki/Documentation
