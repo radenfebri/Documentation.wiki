@@ -11,33 +11,6 @@
 Pada tutorial ini saya melakukan installasi SSL dari Zero SSL dengan menggunakan Nginx Proxy Manger, penerapan kombinasi dengan Docker. Berikut adalah langkah-langkah installasinya:
 
 
-## Installation PHP & Package PHP
-
-Cara menginstall PHP dan Package yang dibutuhkan.
-Kalian bisa lihat versi PHP yang terbaru melalui link berikut [php.net](https://www.php.net/releases/8.2/en.php).
-
-
-```
-sudo apt-get install curl php-cli php-mbstring git unzip
-```
-```
-sudo apt install php8.1-common php8.1-mysql php8.1-xml php8.1-xmlrpc php8.1-curl php8.1-gd php8.1-imagick php8.1-cli php8.1-dev php8.1-imap php8.1-mbstring php8.1-opcache php8.1-soap php8.1-zip php8.1-redis php8.1-intl -y
-```
-
-## Install Composer
-Cara menginstall Composer untuk kebutuhan intall framework Laravel.
-Untuk lebih lanjut kalian bisa lihat website [getcomposer.org](https://getcomposer.org/).
-
-```
-sudo curl –sS https://getcomposer.org/installer | php
-```
-```
-sudo mv composer.phar /usr/local/bin/composer
-```
-```
-sudo apt update
-```
-
 ## Membuat Folder Seperti Sekema Berikut
 Untuk sekema folder berikut ini yakni bersifat opsional, kalian bisa taruh di bagian mana saja.
 
@@ -49,8 +22,10 @@ Untuk sekema folder berikut ini yakni bersifat opsional, kalian bisa taruh di ba
 │    ├── 📂 nginx
 │    │    └──📄 default.conf
 │    ├───📂 mysql
-│    └───📂 src
-│         └──📄 ...
+│    ├───📂 src
+│    │    └──📄 ...
+│    └───📂 proxy-manager
+│         └──📄 docker-compose.yaml
 ```
 
 Berkut langkah-langkah membuat folder dan file nya:
@@ -92,15 +67,16 @@ networks:
 services:
   nginx:
     container_name: nginx
-    image: nginx:alpine
+    image: nginx
     ports:
-      - "80:80"
+      - "8081:8081"
+      #- "443:443"
     volumes:
-      - ./src:/home/ubuntu/laravel
+      - ./src:/home/radenfebri/laravel
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
     networks:
       - laravel
-      
+
   php:
     container_name: php
     build:
@@ -109,10 +85,10 @@ services:
     ports:
       - "9000:9000"
     volumes:
-      - ./src:/home/ubuntu/laravel
+      - ./src:/home/radenfebri/laravel
     networks:
       - laravel
-      
+
   mysql:
     container_name: mysql
     image: mysql:5.7
@@ -165,7 +141,7 @@ nano default.conf
 Kemudian isikan kode berikut ini dalam file default.conf
 ```
 server {
-    listen 80;
+    listen 8081;
     index index.php index.html;
     server_name localhost;
     root /home/radenfebri/laravel/public;
@@ -211,5 +187,127 @@ Lakukan perintah migrate untuk mencoba mengirimkan data ke dalam database yang s
 ```
 docker-compose exec php php /home/radenfebri/laravel/artisan migrate
 ```
+
+## Membuat Direktori Proxy Manager
+
+Pertama kita masuk kedalam direktori /home/radenfebri/laravel/
+```
+mkdir docker-compose.yaml
+```
+
+Berikut isi dari file docker-compose.yaml yang ada di dalam direktori /home/radenfebri/laravel/proxy-manager
+```
+version: "3"
+services:
+  app:
+    image: 'jc21/nginx-proxy-manager:latest'
+    restart: unless-stopped
+    ports:
+      - '80:80' # Public HTTP Port
+      - '443:443' # Public HTTPS Port
+      - '81:81' # Admin Web Port
+    environment:
+      DB_MYSQL_HOST: "db"
+      DB_MYSQL_PORT: 3306
+      DB_MYSQL_USER: "npm"
+      DB_MYSQL_PASSWORD: "npm"
+      DB_MYSQL_NAME: "npm"
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
+    depends_on:
+      - db
+
+  app2:
+    image: 'httpd:latest'
+    restart: unless-stopped
+
+  db:
+    image: 'jc21/mariadb-aria:latest'
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: 'npm'
+      MYSQL_DATABASE: 'npm'
+      MYSQL_USER: 'npm'
+      MYSQL_PASSWORD: 'npm'
+    volumes:
+      - ./data/mysql:/var/lib/mysql
+
+networks:
+  default:
+      name: proxy_manager
+```
+
+## Generate SSL pada Zero SSL (https://zerossl.com/)
+
+Langkah 1:
+![image](https://user-images.githubusercontent.com/56567941/216721110-08fad710-8d54-4f7c-a35d-1a80f03890b4.png)
+
+Langkah 2:
+![image](https://user-images.githubusercontent.com/56567941/216721167-c6bc16e7-74f6-43f7-aac6-72f1cfa9c018.png)
+
+Langkah 3:
+![image](https://user-images.githubusercontent.com/56567941/216721208-e230f9bb-5c3d-441c-81ce-690c4a33477e.png)
+
+Langkah 4:
+![image](https://user-images.githubusercontent.com/56567941/216721267-541f9abd-6a20-4983-abff-766a05b89108.png)
+
+Langkah 5:
+![image](https://user-images.githubusercontent.com/56567941/216721561-dc357a74-20f6-4de1-925f-09c52ab96f61.png)
+
+Langkah 6: 
+![image](https://user-images.githubusercontent.com/56567941/216721634-922d4a27-7a53-4bc5-9ab8-840c37c39ffa.png)
+
+Langkah 7:
+![image](https://user-images.githubusercontent.com/56567941/216721794-9858873a-3a28-42aa-9ff8-693b7fec2e45.png)
+
+Langkah 8:
+![image](https://user-images.githubusercontent.com/56567941/216721879-b6185a5b-f81d-4d25-9bde-51785f8cf373.png)
+
+Langkah 9:
+![image](https://user-images.githubusercontent.com/56567941/216721940-af478a93-c070-40c7-b005-e8fec8f297db.png)
+
+Langkah 10:
+![image](https://user-images.githubusercontent.com/56567941/216722033-618d35da-48f8-4280-b944-32063b9c8681.png)
+
+## Konfigurasi dalam Aplikasi Nginx Proxy Manger
+Pertama akses url dengan port 81:
+![image](https://user-images.githubusercontent.com/56567941/216722717-b568fff8-af2e-4e0c-915d-d3854ab9797b.png)
+
+Default Admin User:
+Email:    admin@example.com
+Password: changeme 
+
+Menambahkan file SSL yang sebelumnya sudah di generate di zero ssl, dengan pilih menu custom pada nginx proxy manager
+![image](https://user-images.githubusercontent.com/56567941/216722911-bff46444-ae1b-4a55-a73e-ff277cecb890.png)
+
+![image](https://user-images.githubusercontent.com/56567941/216723267-ec002098-a46b-4def-85c3-fe8084a6dad4.png)
+
+Menambahkan Proxy Host:
+![image](https://user-images.githubusercontent.com/56567941/216723373-8742373e-c2a9-4f01-8df1-dda00faf3354.png)
+![image](https://user-images.githubusercontent.com/56567941/216723408-bf604d6e-7535-4ecf-bcaa-7d8365bfa24a.png)
+
+## Konfigurasi Menambhakn Sub Domain
+![image](https://user-images.githubusercontent.com/56567941/216723513-5f5d3341-31f9-48b6-ab9d-5251f2042318.png)
+![image](https://user-images.githubusercontent.com/56567941/216723548-ea1c36c4-cbe1-4822-be3f-a909ee11859e.png)
+
+## Hasil Dari Percobaan
+![image](https://user-images.githubusercontent.com/56567941/216723669-cd91f554-27d7-47e4-b566-66e62e42ce33.png)
+![image](https://user-images.githubusercontent.com/56567941/216723718-7f223cd3-ad59-499c-b8e6-f420ca0de038.png)
+![image](https://user-images.githubusercontent.com/56567941/216723759-6dd010e0-3452-48a8-abdb-eec760f55c9b.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 > Catatan: `Apabila pada documentasi ini ada kesalahan, silahkan bantu untuk membenarkan kalian bisa langsung melakukan pull request` Saya ucapkan Terimakasih.
 
